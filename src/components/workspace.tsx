@@ -34,6 +34,7 @@ import Icon from "./icon";
 import Editor, { type Draft } from "./editor";
 import Profile from "./profile";
 import CategoryManager from "./categories";
+import { isCategoryRelated } from "@/lib/category-modules";
 import DashboardOverview, { MiniCalendar } from "./dashboard-overview";
 import { modules } from "@/lib/modules";
 import { Bootstrap, Item, defaultPreferences } from "@/lib/types";
@@ -855,15 +856,50 @@ export default function Workspace({ view }: { view: string }) {
                         })}
                     </div>
                   )}
-                  <ModuleView
-                    view={view}
-                    items={items.filter((r) => r.module === view)}
-                    boot={boot}
-                    onNew={() => newItem(view)}
-                    render={tile}
-                    onUpdate={update}
-                    onEdit={setDraft}
-                  />
+                  {(items.some((r) => r.module === view) ||
+                    !items.some((r) => isCategoryRelated(r, view))) && (
+                    <ModuleView
+                      view={view}
+                      items={items.filter((r) => r.module === view)}
+                      boot={boot}
+                      onNew={() => newItem(view)}
+                      render={tile}
+                      onUpdate={update}
+                      onEdit={setDraft}
+                    />
+                  )}
+                  {items.some((r) => isCategoryRelated(r, view)) && (
+                    <section className="category-related-section">
+                      <div className="section-title">
+                        <div>
+                          <h2>Tareas y actividades relacionadas</h2>
+                          <p className="muted">
+                            Asociadas por categoría. Se editan en su registro
+                            original.
+                          </p>
+                        </div>
+                        <a
+                          className="secondary"
+                          download
+                          href={`/api/export?module=${view}`}
+                        >
+                          <Download size={14} />
+                          CSV
+                        </a>
+                        <span className="tag">
+                          {
+                            items.filter((r) => isCategoryRelated(r, view))
+                              .length
+                          }
+                        </span>
+                      </div>
+                      <div className="record-grid">
+                        {items
+                          .filter((r) => isCategoryRelated(r, view))
+                          .map(tile)}
+                      </div>
+                    </section>
+                  )}
                 </>
               )}
               {view === "calendar" && (
@@ -871,7 +907,9 @@ export default function Workspace({ view }: { view: string }) {
                   <PageHeading
                     title="Tu calendario"
                     description="La vida cotidiana y tu mundo creativo, en un mismo lugar."
-                    action={() => newItem("events")}
+                    action={() =>
+                      setDraft({ module: "events", chooseModule: true })
+                    }
                     actionLabel="Nueva actividad"
                   />
                   <Calendar
@@ -880,7 +918,9 @@ export default function Workspace({ view }: { view: string }) {
                     )}
                     boot={boot}
                     onEdit={setDraft}
-                    onNew={(date) => setDraft({ module: "events", date })}
+                    onNew={(date) =>
+                      setDraft({ module: "events", date, chooseModule: true })
+                    }
                     onUpdate={update}
                   />
                 </>

@@ -1,5 +1,13 @@
 # Validación — 2026-12-30
 
+## Categorías y pestañas relacionadas
+
+- Compilación de producción, lint, TypeScript y diez pruebas de dominio/seguridad correctos.
+- Trece comprobaciones de integración (incluido el contenedor de la suite) correctas con PostgreSQL temporal: asociación por categoría, búsqueda, CSV, privacidad, edición sin duplicación, renombrado, archivado y desvinculación.
+- Migración probada en un esquema aislado con categorías existentes. Asocia categorías iniciales sin modificar registros.
+- Dos pruebas de Edge correctas: creación/edición de actividad relacionada desde calendario y pestaña, selección de tipo sesión con sus campos propios y regresión general responsive.
+- La migración también se aplicó a la base local persistente. No se modificó el servidor de producción ni se desplegaron cambios.
+
 ## Personaje decorativo
 
 - PNG local de 1261 × 1247 con canal alfa comprobado: fondo exterior transparente y sin recuadro blanco.

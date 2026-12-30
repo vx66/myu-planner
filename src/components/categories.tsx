@@ -2,6 +2,11 @@
 import { useState } from "react";
 import { Bootstrap, Category } from "@/lib/types";
 import { Plus, Pencil, Archive } from "lucide-react";
+import {
+  linkedCategoryModules,
+  inferCategoryModule,
+} from "@/lib/category-modules";
+import { modules } from "@/lib/modules";
 export default function CategoryManager({
   boot,
   onRefresh,
@@ -36,6 +41,7 @@ export default function CategoryManager({
         shared: f.get("shared") === "on",
         archived: editing?.archived || false,
         position: Number(f.get("position") || 0),
+        linkedModule: f.get("linkedModule") || null,
       });
       setEditing(null);
       notify("Categoría guardada");
@@ -101,6 +107,24 @@ export default function CategoryManager({
               defaultValue={editing.position || 0}
             />
           </label>
+          <label>
+            Pestaña vinculada
+            <select
+              name="linkedModule"
+              defaultValue={
+                editing.linkedModule === undefined
+                  ? (inferCategoryModule(editing.name || "") ?? "")
+                  : (editing.linkedModule ?? "")
+              }
+            >
+              <option value="">Solo categoría</option>
+              {linkedCategoryModules.map((key) => (
+                <option key={key} value={key}>
+                  {modules[key].label}
+                </option>
+              ))}
+            </select>
+          </label>
           <label className="check-label">
             <input
               name="shared"
@@ -133,6 +157,9 @@ export default function CategoryManager({
               <small>
                 {c.shared ? "Compartida" : "Privada"}
                 {c.archived ? " · Archivada" : ""}
+                {c.linkedModule && modules[c.linkedModule]
+                  ? ` · ${modules[c.linkedModule].label}`
+                  : ""}
               </small>
             </div>
             {c.ownerId === boot.user.id && (

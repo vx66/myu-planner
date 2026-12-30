@@ -4,6 +4,7 @@ import { AppError } from "./auth";
 import { recordSchema, type RecordInput } from "./validation";
 import { visibleTo, categoryVisibleTo, localDay } from "./policy";
 import { modules } from "./modules";
+import { isLinkedCategoryModule } from "./category-modules";
 type Tx = Prisma.TransactionClient;
 const includeFor = (userId: string) =>
   ({
@@ -21,23 +22,40 @@ export async function listRecords(
 ) {
   return db.record.findMany({
     where: {
-      ...visibleTo(userId),
-      ...(module ? { module } : {}),
       deletedAt: trash ? { not: null } : null,
-      ...(query
-        ? {
-            OR: undefined,
-            AND: [
-              visibleTo(userId),
+      AND: [
+        visibleTo(userId),
+        ...(module
+          ? [
+              isLinkedCategoryModule(module)
+                ? {
+                    OR: [
+                      { module },
+                      {
+                        module: { in: ["tasks", "events"] },
+                        category: { linkedModule: module },
+                      },
+                    ],
+                  }
+                : { module },
+            ]
+          : []),
+        ...(query
+          ? [
               {
                 OR: [
-                  { title: { contains: query, mode: "insensitive" } },
-                  { description: { contains: query, mode: "insensitive" } },
+                  { title: { contains: query, mode: "insensitive" as const } },
+                  {
+                    description: {
+                      contains: query,
+                      mode: "insensitive" as const,
+                    },
+                  },
                 ],
               },
-            ],
-          }
-        : {}),
+            ]
+          : []),
+      ],
     },
     include: includeFor(userId),
     orderBy: [{ position: "asc" }, { date: "asc" }, { createdAt: "desc" }],

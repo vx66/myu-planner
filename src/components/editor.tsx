@@ -4,7 +4,7 @@ import { X, Plus, Trash2, LockKeyhole, Users } from "lucide-react";
 import { modules } from "@/lib/modules";
 import { Item, Bootstrap } from "@/lib/types";
 import { fromZonedInput, toZonedInput } from "@/lib/dates";
-export type Draft = Partial<Item> & { module: string };
+export type Draft = Partial<Item> & { module: string; chooseModule?: boolean };
 export default function Editor({
   draft,
   boot,
@@ -18,7 +18,12 @@ export default function Editor({
   onSave: (body: unknown) => Promise<void>;
   onNavigate: (item: Item) => void;
 }) {
-  const m = modules[draft.module];
+  const [moduleKey, setModuleKey] = useState(draft.module);
+  const m = modules[moduleKey];
+  const [categoryId, setCategoryId] = useState(draft.categoryId || "");
+  const categoryTab = boot.categories.find(
+    (c) => c.id === categoryId,
+  )?.linkedModule;
   const dialog = useRef<HTMLDialogElement>(null);
   const formRef = useRef<HTMLFormElement>(null);
   const [shared, setShared] = useState(draft.shared || false);
@@ -36,7 +41,7 @@ export default function Editor({
         r.incoming.some((l) => l.sourceId === draft.id)),
   );
   const duplicates =
-    draft.module === "contacts"
+    moduleKey === "contacts"
       ? boot.records.filter(
           (r) =>
             r.module === "contacts" &&
@@ -59,11 +64,11 @@ export default function Editor({
       const data: Record<string, unknown> = {};
       for (const field of m.fields)
         data[field.key] = String(f.get(`data.${field.key}`) || "");
-      if (draft.module === "habits" && draft.data?.completedDates)
+      if (moduleKey === "habits" && draft.data?.completedDates)
         data.completedDates = draft.data.completedDates;
       await onSave({
         id: draft.id,
-        module: draft.module,
+        module: moduleKey,
         title: f.get("title"),
         description: f.get("description"),
         status: f.get("status"),
@@ -90,7 +95,7 @@ export default function Editor({
   }
   function changed() {
     setDirty(true);
-    if (auto && draft.id && draft.module === "diary") {
+    if (auto && draft.id && moduleKey === "diary") {
       if (autoRef.current) clearTimeout(autoRef.current);
       autoRef.current = setTimeout(() => {
         if (formRef.current?.reportValidity())
@@ -142,6 +147,27 @@ export default function Editor({
             <X />
           </button>
         </div>
+        {!draft.id && draft.chooseModule && (
+          <label>
+            Tipo de actividad
+            <select
+              value={moduleKey}
+              onChange={(e) => setModuleKey(e.target.value)}
+            >
+              {Object.entries(modules)
+                .filter(([, m]) => m.calendar)
+                .map(([key, m]) => (
+                  <option key={key} value={key}>
+                    {m.label}
+                  </option>
+                ))}
+            </select>
+            <small>
+              El calendario muestra todos los tipos. Elige una sesión para usar
+              sus campos específicos.
+            </small>
+          </label>
+        )}
         <label>
           Título
           <input
@@ -156,7 +182,15 @@ export default function Editor({
         <div className="form-grid">
           <label>
             Estado
-            <select name="status" defaultValue={draft.status || m.states[0]}>
+            <select
+              key={moduleKey}
+              name="status"
+              defaultValue={
+                draft.status && m.states.includes(draft.status)
+                  ? draft.status
+                  : m.states[0]
+              }
+            >
               {m.states.map((s) => (
                 <option key={s}>{s}</option>
               ))}
@@ -196,7 +230,11 @@ export default function Editor({
         <p className="footnote">Horarios en {boot.user.timezone}</p>
         <label>
           Categoría
-          <select name="categoryId" defaultValue={draft.categoryId || ""}>
+          <select
+            name="categoryId"
+            value={categoryId}
+            onChange={(e) => setCategoryId(e.target.value)}
+          >
             <option value="">Sin categoría</option>
             {boot.categories
               .filter(
@@ -211,13 +249,21 @@ export default function Editor({
               ))}
           </select>
         </label>
+        {categoryTab &&
+          modules[categoryTab] &&
+          ["tasks", "events"].includes(moduleKey) && (
+            <p className="category-destination">
+              También aparecerá en {modules[categoryTab].label}, como tarea o
+              actividad relacionada.
+            </p>
+          )}
         <label>
-          {draft.module === "diary"
+          {moduleKey === "diary"
             ? "Tu entrada · texto o Markdown"
             : "Descripción y notas"}
           <textarea
             name="description"
-            rows={draft.module === "diary" ? 10 : 4}
+            rows={moduleKey === "diary" ? 10 : 4}
             maxLength={50000}
             defaultValue={draft.description || ""}
             placeholder="Deja aquí tus ideas…"
@@ -287,7 +333,7 @@ export default function Editor({
             );
           })}
         </div>
-        {draft.module === "thanks" && (
+        {moduleKey === "thanks" && (
           <label>
             Aplicar plantilla (previsualiza antes de copiar)
             <select
@@ -444,7 +490,7 @@ export default function Editor({
           />
           Marcar como favorito
         </label>
-        {draft.module === "diary" && draft.id && (
+        {moduleKey === "diary" && draft.id && (
           <label className="check-label">
             <input
               type="checkbox"

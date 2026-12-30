@@ -1,5 +1,6 @@
 import { PrismaClient } from "@prisma/client";
 import { hash } from "bcryptjs";
+import { inferCategoryModule } from "../src/lib/category-modules";
 const db = new PrismaClient();
 async function main() {
   for (const n of [1, 2]) {
@@ -41,6 +42,7 @@ async function main() {
           color,
           position,
           shared: n === 1,
+          linkedModule: inferCategoryModule(name),
         })),
       });
       for (const [language, message] of [

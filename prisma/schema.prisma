@@ -45,8 +45,10 @@ model Category {
   shared    Boolean @default(false)
   archived  Boolean @default(false)
   position  Int @default(0)
+  linkedModule String?
   records   Record[]
   @@index([ownerId, shared])
+  @@index([linkedModule])
 }
 // Common aggregate: typed module payload validated by Zod at the service boundary.
 // Relationships, ownership, checklists, activity and money are relational.

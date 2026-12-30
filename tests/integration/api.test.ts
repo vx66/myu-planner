@@ -425,6 +425,120 @@ test("flujos críticos con PostgreSQL real y rutas HTTP", async (t) => {
     },
   );
   await t.test(
+    "categoría fotográfica: calendario, pestaña, búsqueda, exportación y privacidad sin copias",
+    async () => {
+      const category = await a.request("categories", {
+        name: "Sesiones fotográficas",
+        color: "#F4C8BB",
+        shared: true,
+      });
+      assert.equal(category.status, 200);
+      assert.equal(category.data.linkedModule, "photos");
+      const base = {
+        title: "Sesión desde calendario",
+        module: "events",
+        status: "Pendiente",
+        date: new Date().toISOString(),
+        categoryId: category.data.id,
+        shared: true,
+        data: { location: "Estudio" },
+      };
+      const event = await a.request("records", base);
+      assert.equal(event.status, 200);
+      const task = await a.request("records", {
+        ...base,
+        module: "tasks",
+        title: "Seleccionar poses privadas",
+        shared: false,
+        data: {},
+      });
+      assert.equal(task.status, 200);
+      let photos = (await a.request("records?module=photos")).data;
+      assert.equal(
+        photos.filter((r: { id: string }) => r.id === event.data.id).length,
+        1,
+      );
+      assert.ok(photos.some((r: { id: string }) => r.id === task.data.id));
+      const others = (await b.request("records?module=photos")).data;
+      assert.ok(others.some((r: { id: string }) => r.id === event.data.id));
+      assert.equal(
+        others.some((r: { id: string }) => r.id === task.data.id),
+        false,
+      );
+      assert.ok(
+        (await a.request("records?module=photos&q=desde")).data.some(
+          (r: { id: string }) => r.id === event.data.id,
+        ),
+      );
+      const csv = (await b.request("export?module=photos")).data;
+      assert.match(csv, /Sesión desde calendario/);
+      assert.doesNotMatch(csv, /Seleccionar poses privadas/);
+      const count = (await a.request("records")).data.length;
+      const edit = await a.request("records", {
+        ...event.data,
+        title: "Sesión desde calendario editada",
+      });
+      assert.equal(edit.status, 200);
+      assert.equal((await a.request("records")).data.length, count);
+      assert.equal(
+        (
+          await a.request("categories", {
+            ...category.data,
+            name: "Mi estudio personalizado",
+          })
+        ).status,
+        200,
+      );
+      photos = (await a.request("records?module=photos")).data;
+      assert.ok(photos.some((r: { id: string }) => r.id === event.data.id));
+      assert.equal(
+        (
+          await a.request("categories", {
+            ...category.data,
+            name: "Mi estudio personalizado",
+            archived: true,
+          })
+        ).status,
+        200,
+      );
+      assert.ok(
+        (await a.request("records?module=photos")).data.some(
+          (r: { id: string }) => r.id === event.data.id,
+        ),
+      );
+      assert.equal(
+        (
+          await a.request("records", {
+            ...edit.data,
+            description: "Se puede editar con la categoría archivada",
+          })
+        ).status,
+        200,
+      );
+      assert.equal(
+        (
+          await a.request("categories", {
+            ...category.data,
+            linkedModule: null,
+            name: "Mi estudio personalizado",
+          })
+        ).status,
+        200,
+      );
+      assert.equal(
+        (await a.request("records?module=photos")).data.some(
+          (r: { id: string }) => r.id === event.data.id,
+        ),
+        false,
+      );
+      assert.ok(
+        (await a.request("records?module=events")).data.some(
+          (r: { id: string }) => r.id === event.data.id,
+        ),
+      );
+    },
+  );
+  await t.test(
     "cambiar contraseña invalida sesiones y el seed no la sobrescribe",
     async () => {
       const next = password + "X";

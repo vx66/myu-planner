@@ -20,6 +20,7 @@ import { categorySchema, profileSchema } from "@/lib/validation";
 import { visibleTo, categoryVisibleTo } from "@/lib/policy";
 import { toCSV, toICS } from "@/lib/export";
 import { modules } from "@/lib/modules";
+import { inferCategoryModule } from "@/lib/category-modules";
 export const dynamic = "force-dynamic";
 type Context = { params: Promise<{ route: string[] }> };
 const response = (v: unknown, status = 200) =>
@@ -223,7 +224,16 @@ export async function POST(request: Request, ctx: Context) {
         return response(await db.category.update({ where: { id }, data }));
       }
       return response(
-        await db.category.create({ data: { ...data, ownerId: user.id } }),
+        await db.category.create({
+          data: {
+            ...data,
+            ownerId: user.id,
+            linkedModule:
+              data.linkedModule === undefined
+                ? inferCategoryModule(data.name)
+                : data.linkedModule,
+          },
+        }),
       );
     }
     if (route[0] === "profile") {

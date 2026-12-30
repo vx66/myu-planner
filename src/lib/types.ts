@@ -32,6 +32,7 @@ export type Category = {
   archived: boolean;
   position: number;
   ownerId: string;
+  linkedModule: string | null;
 };
 export type Preferences = {
   theme: "light" | "dark" | "system";

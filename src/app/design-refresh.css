@@ -1,4 +1,31 @@
 /* Reference-inspired layout. Decoration is exclusively CSS geometry. */
+.category-related-section {
+  margin-top: 28px;
+}
+.category-related-section > .section-title {
+  align-items: center;
+  flex-wrap: wrap;
+}
+.category-related-section > .section-title > div {
+  flex: 1;
+  min-width: 200px;
+}
+.category-related-section .section-title h2 {
+  font-size: 1.125rem;
+  margin-bottom: 7px;
+}
+.category-related-section .section-title p {
+  font-size: 0.875rem;
+  margin: 0;
+}
+.category-destination {
+  border: 1px solid var(--border);
+  background: var(--mint-light);
+  border-radius: 10px;
+  padding: 12px;
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
 .hero-bottom-row {
   display: flex;
   align-items: flex-end;

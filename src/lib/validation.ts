@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { modules, isModule } from "./modules";
+import { isLinkedCategoryModule } from "./category-modules";
 export const safeUrl = z
   .string()
   .max(2000)
@@ -121,6 +122,11 @@ export const categorySchema = z.object({
   shared: z.boolean(),
   archived: z.boolean().default(false),
   position: z.number().int().min(0).default(0),
+  linkedModule: z
+    .string()
+    .refine(isLinkedCategoryModule, "Pestaña no válida")
+    .nullable()
+    .optional(),
 });
 export const profileSchema = z.object({
   name: z.string().trim().min(1).max(80),

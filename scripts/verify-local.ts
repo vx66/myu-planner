@@ -95,7 +95,11 @@ async function main() {
     if (!ready) throw new Error("El servidor local no inició");
     await run(
       "node_modules/tsx/dist/cli.mjs",
-      ["--test", "tests/integration/api.test.ts"],
+      [
+        "--test",
+        "tests/integration/api.test.ts",
+        "tests/integration/category-migration.test.ts",
+      ],
       env,
     );
     if (process.argv.includes("--browser"))

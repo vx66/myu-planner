@@ -41,6 +41,8 @@ Abre [localhost:3000](http://localhost:3000). Usa los nombres de usuario configu
 
 ## Qué funciona
 
+**Calendario y categorías:** al crear desde el calendario puedes elegir el tipo de registro (actividad, tarea, sesión fotográfica, stream, etc.). Además, las tareas y actividades genéricas aparecen como registros relacionados en la pestaña vinculada a su categoría. Por ejemplo, una actividad con categoría «Sesiones fotográficas» se encuentra también en Sesiones fotográficas, sin crear otra copia. Su estado y formulario siguen siendo los de la actividad original. Para una sesión con fotógrafo, presupuesto y demás campos específicos, elige el tipo «Sesiones fotográficas» al crearla. Las asociaciones se editan en Configuración → Categorías → Pestaña vinculada; las categorías iniciales se vinculan automáticamente al aplicar la migración.
+
 - Login privado con bcrypt, sesión opaca persistida, cookies HttpOnly, caducidad, rate limiting en PostgreSQL, logout, cambio de contraseña y cierre de sesiones. Sin registro público.
 - Perfil, preferencias, temas claro/oscuro/sistema, navegación móvil, búsqueda y acciones rápidas con Ctrl K.
 - Dashboard con widgets reordenables y ocultables; Mi día con tareas, agenda, hábitos, proyectos, notas y compromisos.

@@ -1,5 +1,13 @@
 # Changelog
 
+## Categorías y vistas del calendario
+
+- Las tareas y actividades del calendario aparecen también en la pestaña vinculada a su categoría, conservando su registro, estado, privacidad e historial originales.
+- Asociaciones iniciales para sesiones fotográficas, streaming, redes sociales, cosplay, convenciones, recompensas y entregas. La migración actualiza las categorías existentes sin duplicar ni convertir registros.
+- Configuración de «Pestaña vinculada» en categorías; renombrar o archivar una categoría conserva su asociación, y se puede desactivar explícitamente.
+- Selector «Tipo de actividad» al crear desde el calendario, para registrar sesiones, streams y otros módulos con sus campos propios.
+- API, búsqueda y exportaciones incluyen los registros asociados con los mismos permisos de visibilidad.
+
 ## Textos de la interfaz
 
 - Sustituidas las frases de autoayuda del dashboard, login, navegación y pie por guiños discretos a anime y videojuegos: save point, backlog, side quests y episodios.
