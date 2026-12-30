@@ -1,0 +1,67 @@
+# Select /compose.dokploy.yaml as Compose Path in Dokploy.
+# Domain: service app, container port 3000, HTTPS enabled.
+services:
+  db:
+    image: postgres:17-bookworm
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-myu}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Configura POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB:-myu}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test:
+        [CMD-SHELL, 'pg_isready -U "$${POSTGRES_USER}" -d "$${POSTGRES_DB}"']
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    networks: [internal]
+  migrate:
+    build:
+      context: .
+      target: tools
+    environment:
+      DATABASE_URL: ${DATABASE_URL:?Configura DATABASE_URL usando db como host}
+    command: [npm, run, db:migrate]
+    depends_on:
+      db: { condition: service_healthy }
+    networks: [internal]
+    restart: "no"
+  seed:
+    build:
+      context: .
+      target: tools
+    environment:
+      DATABASE_URL: ${DATABASE_URL}
+      SEED_USER1_USERNAME: ${SEED_USER1_USERNAME:-moeriwuw}
+      SEED_USER1_NAME: ${SEED_USER1_NAME:-Myu}
+      SEED_USER1_PASSWORD: ${SEED_USER1_PASSWORD:-}
+      SEED_USER2_USERNAME: ${SEED_USER2_USERNAME:-xergno}
+      SEED_USER2_NAME: ${SEED_USER2_NAME:-Xergno}
+      SEED_USER2_PASSWORD: ${SEED_USER2_PASSWORD:-}
+    command: [npm, run, db:seed]
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+    networks: [internal]
+    restart: "no"
+  app:
+    build:
+      context: .
+      target: runner
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: ${DATABASE_URL}
+      APP_URL: ${APP_URL:?Configura el origen HTTPS público exacto}
+    expose: ["3000"]
+    depends_on:
+      seed: { condition: service_completed_successfully }
+    networks: [internal, web]
+    security_opt: [no-new-privileges:true]
+    cap_drop: [ALL]
+volumes:
+  postgres_data:
+networks:
+  internal:
+    internal: true
+  web:

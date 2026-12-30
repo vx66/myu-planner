@@ -1,0 +1,15 @@
+node_modules
+.next
+.git
+.env
+.env.*
+!.env.example
+.npm-cache
+.test-db
+.test-runtime
+test-results
+playwright-report
+backups
+lint-results.json
+*.tsbuildinfo
+.local-data

@@ -1,0 +1,117 @@
+generator client {
+  provider = "prisma-client-js"
+}
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+model User {
+  id           String @id @default(cuid())
+  username     String @unique
+  passwordHash String
+  name         String
+  email        String?
+  avatar       String?
+  bio          String @default("")
+  timezone     String @default("America/Santiago")
+  settings     Json @default("{}")
+  createdAt    DateTime @default(now())
+  sessions     Session[]
+  categories   Category[]
+  records      Record[]
+  logs         ActivityLog[]
+}
+model Session {
+  id        String @id @default(cuid())
+  tokenHash String @unique
+  userId    String
+  user      User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+  @@index([userId, expiresAt])
+}
+model LoginAttempt {
+  key       String @id
+  count     Int @default(0)
+  resetsAt  DateTime
+}
+model Category {
+  id        String @id @default(cuid())
+  ownerId   String
+  owner     User @relation(fields: [ownerId], references: [id])
+  name      String
+  color     String @default("#A8E6CF")
+  icon      String @default("leaf")
+  shared    Boolean @default(false)
+  archived  Boolean @default(false)
+  position  Int @default(0)
+  records   Record[]
+  @@index([ownerId, shared])
+}
+// Common aggregate: typed module payload validated by Zod at the service boundary.
+// Relationships, ownership, checklists, activity and money are relational.
+model Record {
+  id          String @id @default(cuid())
+  module      String
+  ownerId     String
+  owner       User @relation(fields: [ownerId], references: [id])
+  shared      Boolean @default(false)
+  title       String
+  description String @default("")
+  status      String @default("Pendiente")
+  priority    String @default("Normal")
+  date        DateTime?
+  endDate     DateTime?
+  categoryId  String?
+  category    Category? @relation(fields: [categoryId], references: [id])
+  data        Json @default("{}")
+  favorite    Boolean @default(false)
+  position    Int @default(0)
+  deletedAt   DateTime?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  version     Int @default(0)
+  checklist   ChecklistItem[]
+  outgoing    RecordLink[] @relation("source")
+  incoming    RecordLink[] @relation("target")
+  transactions FinancialTransaction[]
+  @@index([ownerId, module, deletedAt])
+  @@index([shared, module, date])
+  @@index([date, status])
+}
+model RecordLink {
+  sourceId String
+  targetId String
+  kind     String
+  source   Record @relation("source", fields: [sourceId], references: [id], onDelete: Cascade)
+  target   Record @relation("target", fields: [targetId], references: [id], onDelete: Cascade)
+  @@id([sourceId, targetId, kind])
+  @@index([targetId])
+}
+model ChecklistItem {
+  id       String @id @default(cuid())
+  recordId String
+  record   Record @relation(fields: [recordId], references: [id], onDelete: Cascade)
+  title    String
+  done     Boolean @default(false)
+  position Int @default(0)
+}
+model FinancialTransaction {
+  id       String @id @default(cuid())
+  sourceId String @unique
+  source   Record @relation(fields: [sourceId], references: [id], onDelete: Cascade)
+  amount   Decimal @db.Decimal(16, 2)
+  currency String @default("CLP")
+  type     String
+  date     DateTime
+  @@index([currency, date])
+}
+model ActivityLog {
+  id        String @id @default(cuid())
+  userId    String
+  user      User @relation(fields: [userId], references: [id])
+  recordId  String?
+  action    String
+  createdAt DateTime @default(now())
+  @@index([userId, createdAt])
+}

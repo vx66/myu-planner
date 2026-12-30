@@ -1,0 +1,49 @@
+{
+  "name": "myus-diary",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "prisma generate && next build",
+    "start": "next start",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test tests/*.test.ts",
+    "db:generate": "prisma generate",
+    "db:migrate": "prisma migrate deploy",
+    "db:seed": "node --env-file-if-exists=.env --import tsx prisma/seed.ts",
+    "db:dev": "prisma migrate dev",
+    "test:integration": "tsx --test tests/integration/*.test.ts",
+    "verify:local": "tsx scripts/verify-local.ts",
+    "verify:browser": "tsx scripts/verify-local.ts --browser",
+    "db:reset-password": "node --env-file-if-exists=.env --import tsx scripts/reset-password.ts",
+    "format": "prettier --write src prisma/seed.ts scripts tests *.ts *.json *.md *.yaml",
+    "local": "tsx scripts/start-local.ts"
+  },
+  "dependencies": {
+    "@prisma/client": "6.19.0",
+    "bcryptjs": "^3.0.3",
+    "lucide-react": "^0.562.0",
+    "next": "^16.1.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "zod": "^4.1.13"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^24.10.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "embedded-postgres": "^18.1.0-beta.15",
+    "eslint": "^9.39.1",
+    "eslint-config-next": "^16.1.0",
+    "prettier": "^3.10.3",
+    "prisma": "6.19.0",
+    "tsx": "^4.21.0",
+    "typescript": "^5.9.3"
+  },
+  "overrides": {
+    "effect": "^3.22.6",
+    "deepmerge-ts": "^8.0.3"
+  }
+}
