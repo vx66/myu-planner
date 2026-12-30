@@ -156,7 +156,7 @@ export function MiniCalendar({
           ))
         ) : (
           <p className="mini-calendar-empty">
-            Un poco de espacio en tu agenda.
+            No hay actividades para esta fecha.
           </p>
         )}
       </div>
@@ -205,12 +205,10 @@ function FocusTimer({ tasks }: { tasks: Item[] }) {
     <section className="focus-panel panel pattern-diagonal">
       <div className="section-title">
         <div>
-          <span className="eyebrow">UN MOMENTO PARA TI</span>
-          <h2>En tu propio ritmo</h2>
+          <span className="eyebrow">FOCUS MODE</span>
+          <h2>Modo enfoque</h2>
         </div>
-        <span className="focus-status">
-          {deadline ? "En curso" : "Sin prisa"}
-        </span>
+        <span className="focus-status">{deadline ? "En curso" : "Listo"}</span>
       </div>
       <label htmlFor={taskId} className="sr-only">
         Tarea para concentrarme
@@ -220,7 +218,7 @@ function FocusTimer({ tasks }: { tasks: Item[] }) {
         value={task}
         onChange={(e) => setTask(e.target.value)}
       >
-        <option value="">Un ratito para concentrarme</option>
+        <option value="">Selecciona una tarea</option>
         {tasks
           .filter((t) => !isDone(t.status))
           .map((t) => (
@@ -271,8 +269,8 @@ function FocusTimer({ tasks }: { tasks: Item[] }) {
       </div>
       <p className="focus-caption" role="status">
         {finished
-          ? "Tu momento terminó. Haz una pausa con cariño."
-          : "Una cosa a la vez. Lo demás puede esperar."}
+          ? "Fin del episodio. Hora de una pausa."
+          : "El ending puede esperar."}
       </p>
     </section>
   );
@@ -327,7 +325,7 @@ export default function DashboardOverview({
       <div className="overview-main">
         <section className="overview-hero pattern-grid">
           <div className="hero-copy">
-            <span className="eyebrow">MI DIARIO · MI RITMO</span>
+            <span className="eyebrow">SAVE POINT</span>
             <h2>
               {greeting},<br />
               <span>{name}.</span>
@@ -335,11 +333,9 @@ export default function DashboardOverview({
             <p>
               {count
                 ? `Tienes ${count} ${count === 1 ? "tarea para" : "tareas para"} hoy.`
-                : "Hoy también hay espacio para empezar con calma."}
+                : "No tienes quests pendientes para hoy."}
             </p>
-            <span className="hero-note">
-              Pequeños pasos. Nuevas posibilidades.
-            </span>
+            <span className="hero-note">Tus planes, fuera del backlog.</span>
           </div>
           <div className="hero-bottom-row">
             <div className="hero-companion" aria-hidden="true">
@@ -398,7 +394,7 @@ export default function DashboardOverview({
             <CirclePlus size={21} />
             <input
               aria-label="Agregar tarea para hoy"
-              placeholder="¿Qué te gustaría hacer hoy?"
+              placeholder="Añade una tarea a tu lista"
               value={title}
               maxLength={200}
               onChange={(e) => setTitle(e.target.value)}

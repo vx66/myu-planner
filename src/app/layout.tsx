@@ -3,7 +3,7 @@ import "./globals.css";
 import "./design-refresh.css";
 export const metadata: Metadata = {
   title: "Myu’s Diary",
-  description: "Tu pequeño espacio para crear, organizar y soñar.",
+  description: "Agenda, cosplay, streams y side quests.",
   robots: { index: false, follow: false },
 };
 export default function RootLayout({

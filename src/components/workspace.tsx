@@ -56,7 +56,7 @@ async function api(path: string, body?: unknown) {
   return j;
 }
 const titles: Record<string, string> = {
-  home: "Mi pequeño universo",
+  home: "Mi base",
   today: "Mi día",
   calendar: "Calendario",
   stats: "Estadísticas",
@@ -264,9 +264,9 @@ export default function Workspace({ view }: { view: string }) {
   const widgetLabels: Record<string, string> = {
     tasks: "Tareas de hoy",
     agenda: "Agenda del día",
-    habits: "Mis pequeños hábitos",
+    habits: "Mis hábitos",
     projects: "Cosplays en proceso",
-    rewards: "Promesas con cariño",
+    rewards: "Recompensas pendientes",
     notes: "Notas al vuelo",
   };
   function widget(key: string) {
@@ -373,10 +373,10 @@ export default function Workspace({ view }: { view: string }) {
           <Empty
             text={
               key === "tasks"
-                ? "Tu día tiene espacio para algo bonito."
+                ? "Sin quests pendientes para hoy."
                 : key === "agenda"
-                  ? "Un respiro en tu agenda."
-                  : "Aquí comienza una nueva idea."
+                  ? "La agenda está libre."
+                  : "Todavía no hay registros."
             }
             action={() => newItem(key === "agenda" ? "events" : href)}
             label="Agregar"
@@ -417,7 +417,9 @@ export default function Workspace({ view }: { view: string }) {
                   </span>
                   <button className="habit-name" onClick={() => setDraft(r)}>
                     <strong>{r.title}</strong>
-                    <small>{r.data.frequency || "A tu ritmo"}</small>
+                    <small>
+                      {r.data.frequency || "Sin frecuencia definida"}
+                    </small>
                   </button>
                   <button
                     className={`habit-check ${((r.data.completedDates as string[]) || []).includes(today) ? "done" : ""}`}
@@ -529,7 +531,7 @@ export default function Workspace({ view }: { view: string }) {
         <div className="workspace-label">
           <span className="workspace-flower">✿</span>
           <span>
-            Mi espacio personal<small>Un día a la vez</small>
+            Mi espacio personal<small>Base de operaciones</small>
           </span>
           <ChevronDown size={14} />
         </div>
@@ -568,15 +570,14 @@ export default function Workspace({ view }: { view: string }) {
         </nav>
         <div className="sidebar-bottom">
           <div className="sidebar-quote">
-            Tu creatividad merece
-            <br />
-            un lugar para florecer. <span>❀</span>
+            Cosplay, streams
+            <br />y alguna side quest. <span>❀</span>
           </div>
           <button className="account" onClick={() => router.push("/profile")}>
             <Avatar name={boot?.user.name || "M"} url={boot?.user.avatar} />
             <span>
               <strong>{boot?.user.name || "Mi espacio"}</strong>
-              <small>Mi diario, mi ritmo ♡</small>
+              <small>Punto de guardado</small>
             </span>
             <MoreHorizontal size={18} />
           </button>
@@ -676,15 +677,10 @@ export default function Workspace({ view }: { view: string }) {
                         })}
                       </span>
                       <h1>
-                        {view === "home"
-                          ? "Mi pequeño universo"
-                          : "Hoy, a tu propio ritmo"}{" "}
+                        {view === "home" ? "Mi base" : "Mi día"}{" "}
                         <span className="heading-flower">✿</span>
                       </h1>
-                      <p>
-                        Un nuevo día para crear cosas bonitas. ¿Por dónde
-                        empezamos?
-                      </p>
+                      <p>Tu agenda, tus proyectos y las side quests de hoy.</p>
                     </div>
                     <div className="heading-actions">
                       <button
@@ -729,7 +725,7 @@ export default function Workspace({ view }: { view: string }) {
                       value={String(
                         todayTasks.filter((r) => !isDone(r.status)).length,
                       )}
-                      note={`${todayTasks.filter((r) => isDone(r.status)).length} completadas con cariño`}
+                      note={`${todayTasks.filter((r) => isDone(r.status)).length} completadas`}
                       color="mint"
                     />
                     <Summary
@@ -782,7 +778,7 @@ export default function Workspace({ view }: { view: string }) {
                   </div>
                   <div className="daily-footer">
                     <Icon name="leaf" size={16} />
-                    Hecho para acompañarte, nunca para apurarte.
+                    Cosplay, streams y side quests.
                   </div>
                 </>
               )}
@@ -990,7 +986,7 @@ export default function Workspace({ view }: { view: string }) {
         </main>
         <footer className="app-footer">
           <span>
-            Myu’s Diary <i>♡</i> Tu vida, a tu ritmo.
+            Myu’s Diary <i>♡</i> Entre episodios.
           </span>
           <button
             className="text-btn"
@@ -1672,7 +1668,7 @@ function ModuleView({
             text={
               q || status
                 ? "No hay registros con estos filtros."
-                : "Una página en blanco, llena de posibilidades."
+                : "Este espacio todavía no tiene registros."
             }
             action={onNew}
           />
@@ -2110,8 +2106,8 @@ function Calendar({
           onEvent={onEdit}
         />
         <section className="panel month-progress pattern-diagonal">
-          <span className="eyebrow">TU ESPACIO, SIN PRISA</span>
-          <h3>Un paso a la vez</h3>
+          <span className="eyebrow">ESTADO DE LA PARTIDA</span>
+          <h3>Quests del calendario</h3>
           <div className="month-progress-content">
             <div
               className="month-progress-ring"
@@ -2216,7 +2212,7 @@ function Stats({ boot }: { boot: Bootstrap }) {
     <>
       <PageHeading
         title="Tu camino creativo"
-        description="Una mirada a lo que has hecho, sin comparaciones ni presión."
+        description="Tu resumen de tareas, contenido y proyectos."
       />
       <div className="panel stats-filter">
         <label>
@@ -2251,7 +2247,7 @@ function Stats({ boot }: { boot: Bootstrap }) {
       </div>
       <Balances totals={moneyByCurrency(transactions)} />
       <section className="panel stats-chart">
-        <h2>Pequeños logros, grandes historias</h2>
+        <h2>Registro de la partida</h2>
         <p className="muted">
           Registros finalizados dentro del período según su fecha, o última
           actualización si no tienen fecha.

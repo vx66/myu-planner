@@ -35,14 +35,15 @@ export default function Login() {
   return (
     <main className="login-page">
       <div className="login-art">
-        <span className="eyebrow">UN PEQUEÑO ESPACIO, SOLO TUYO</span>
+        <span className="eyebrow">MYU’S DIARY · SAVE FILE</span>
         <h1>
-          Ideas, sueños
-          <br />y un poquito de magia.
+          Tu base,
+          <br />
+          entre episodios.
         </h1>
         <p>
-          Tu vida y tu mundo creativo,
-          <br />a tu propio ritmo.
+          Cosplay, streams
+          <br />y alguna side quest.
         </p>
       </div>
       <div className="login-form">
@@ -50,8 +51,8 @@ export default function Login() {
           <Leaf />
           Myu’s Diary<span>✧</span>
         </div>
-        <h2>Qué lindo verte por aquí ♡</h2>
-        <p className="muted">Abre tu diario y empieza por ti.</p>
+        <h2>¿Continuamos la partida?</h2>
+        <p className="muted">Inicia sesión para retomar tus planes.</p>
         <form onSubmit={submit}>
           <label>
             Nombre de usuario

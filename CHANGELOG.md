@@ -1,5 +1,11 @@
 # Changelog
 
+## Textos de la interfaz
+
+- Sustituidas las frases de autoayuda del dashboard, login, navegación y pie por guiños discretos a anime y videojuegos: save point, backlog, side quests y episodios.
+- Botones y mensajes operativos mantienen textos directos; «Guardar con cariño» pasa a «Guardar».
+- Descripciones de módulos, estados vacíos y estadísticas revisadas para mantener un tono consistente.
+
 ## Preparación de Dokploy
 
 - Añadido `compose.dokploy.yaml`: PostgreSQL, migraciones, seed y aplicación en orden; sin puerto del host y con variables limitadas por servicio.

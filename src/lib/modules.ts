@@ -65,7 +65,7 @@ export const modules: Record<string, Module> = {
     singular: "tarea",
     group: "General",
     icon: "check",
-    description: "Un paso a la vez también es avanzar.",
+    description: "Tus quests, con fechas y prioridades.",
     states: [
       "Pendiente",
       "En progreso",
@@ -87,7 +87,7 @@ export const modules: Record<string, Module> = {
     singular: "actividad",
     group: "General",
     icon: "calendar",
-    description: "Haz espacio para lo importante y para descansar.",
+    description: "Planes, citas y eventos fuera de pantalla.",
     states: basic,
     calendar: true,
     fields: [
@@ -103,7 +103,7 @@ export const modules: Record<string, Module> = {
     singular: "hábito",
     group: "General",
     icon: "leaf",
-    description: "Pequeños rituales, a tu propio ritmo.",
+    description: "Tus rutinas y su registro diario.",
     states: ["Activo", "En pausa", "Archivado"],
     fields: [
       f("frequency", "Frecuencia", "select", ["Diaria", "Semanal"]),
@@ -117,7 +117,7 @@ export const modules: Record<string, Module> = {
     singular: "entrada",
     group: "General",
     icon: "book",
-    description: "Este rincón es solo tuyo. Todas las entradas son privadas.",
+    description: "Tu diario privado. Sin modo cooperativo.",
     states: ["Borrador", "Guardado"],
     private: true,
     fields: [
@@ -216,7 +216,7 @@ export const modules: Record<string, Module> = {
     singular: "idea",
     group: "Creación de contenido",
     icon: "sparkles",
-    description: "Todo empieza con una pequeña chispa.",
+    description: "Para ese cosplay, clip o post que se te ocurrió.",
     states: ["Idea", "En desarrollo", "Utilizada", "Archivada"],
     fields: [platform, tags, link],
   },
@@ -225,7 +225,7 @@ export const modules: Record<string, Module> = {
     singular: "colaboración",
     group: "Creación de contenido",
     icon: "users",
-    description: "Crea cosas bonitas en compañía.",
+    description: "Tu party, con fechas y tareas.",
     states: [
       "Propuesta",
       "Contactado",
@@ -287,7 +287,7 @@ export const modules: Record<string, Module> = {
     singular: "sesión",
     group: "Cosplay",
     icon: "camera",
-    description: "Planea la luz, las poses y cada pequeño detalle.",
+    description: "Locación, poses, equipo y checklist de la sesión.",
     states: [
       "Idea",
       "Planificada",
@@ -331,7 +331,7 @@ export const modules: Record<string, Module> = {
     singular: "set",
     group: "Cosplay",
     icon: "camera",
-    description: "Tu catálogo privado de historias en imágenes.",
+    description: "Catálogo privado de sets, precios y entregas.",
     states: ["Idea", "En preparación", "En edición", "Disponible", "Archivado"],
     fields: [
       f("character", "Personaje"),
@@ -365,7 +365,7 @@ export const modules: Record<string, Module> = {
     singular: "donación",
     group: "Comunidad",
     icon: "heart",
-    description: "Registro manual de aportes. Cada gesto cuenta.",
+    description: "Registro manual de aportes y recompensas asociadas.",
     states: [
       "Pendiente de confirmación",
       "Confirmada",
@@ -412,7 +412,7 @@ export const modules: Record<string, Module> = {
     singular: "recompensa",
     group: "Comunidad",
     icon: "gift",
-    description: "Cada promesa, acompañada hasta su entrega.",
+    description: "Recompensas prometidas y estado de cada entrega.",
     states: [
       "Pendiente",
       "En preparación",
@@ -516,7 +516,7 @@ export const modules: Record<string, Module> = {
     singular: "meta",
     group: "Administración",
     icon: "target",
-    description: "Sueños grandes, pasos pequeños.",
+    description: "Cosplays, setup y otras cosas de la wishlist.",
     states: ["Activa", "Completada", "En pausa", "Cancelada"],
     calendar: true,
     fields: [

@@ -35,7 +35,7 @@ test("login, tarea, persistencia y navegación responsive", async ({ page }) => 
   await page
     .getByLabel("Título", { exact: true })
     .fill("Tarea desde navegador");
-  await page.getByRole("button", { name: "Guardar con cariño" }).click();
+  await page.getByRole("button", { name: "Guardar", exact: true }).click();
   await expect(page.getByRole("dialog")).not.toBeVisible();
   await page.goto("/tasks");
   await expect(

@@ -354,7 +354,7 @@ export default function Editor({
               />
               <input
                 required
-                placeholder="Un pequeño paso…"
+                placeholder="Añadir paso al checklist"
                 value={c.title}
                 onChange={(e) => {
                   setChecks(
@@ -465,7 +465,7 @@ export default function Editor({
             Cancelar
           </button>
           <button className="primary" disabled={busy}>
-            {busy ? "Guardando…" : "Guardar con cariño"}
+            {busy ? "Guardando…" : "Guardar"}
           </button>
         </div>
       </form>
